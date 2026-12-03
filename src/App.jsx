@@ -1,11 +1,14 @@
-import react from "react";
+import React from "react";
 import { Routes, Route } from "react-router-dom";
+import MovieList from "./pages/MovieList";
+import Index from "./pages/index";
 
 export default function App(){
   return(
       <>
         <Routes>
-          <Route path="/" element={<index />} />
+          <Route path="/" element={<Index />} />
+          <Route path="/movies" element={<MovieList />} />
         </Routes>
       </>
   )
