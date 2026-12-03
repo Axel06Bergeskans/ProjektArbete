@@ -1,9 +1,23 @@
-import Card from "./components/Card"
+import { useState, useEffect } from "react"
+import ShowCard from "../components/ShowCard"
 
 function Home() {
+
+  const [shows, setShows] = useState([])
+
+  useEffect(() => {
+    fetch("https://api.tvmaze.com/shows?page=0")
+    .then(res => res.json())
+    .then(data => {
+      setShows(data)
+    })
+  },[])
+
   return (
     <>
-      <Card />
+      {shows.map(show => (
+        <ShowCard key={show.id} show={show}/>
+      ))}
     </>
   )
 }
