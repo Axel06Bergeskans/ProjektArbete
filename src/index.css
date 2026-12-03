@@ -1,39 +1,43 @@
 
+.dropdown-container {
+  display: flex;
+  flex-direction: column;
+  width: 25rem;
+  height: auto;
+  background-color: rgb(36, 36, 36);
+}
 
+.dropdown-container button{
+  display: flex;
+  height: 2.5rem;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+  padding: 0.5rem;
+  background-color: rgb(36, 36, 36);
+  color: red;
+  cursor: pointer;
+}
 
+.genre-dropdown {
+  display: grid;
+  height: 10rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  text-align: center;
+  padding: 0.5rem;
+}
 
-
-
-/*skriv gärna över*/
-
-.genre-select {
+.genre-option {
   display: flex;
   justify-content: center;
   align-items: center;
-  text-align: center;
   font-size: 1rem;
-  font-weight: bold;
-  letter-spacing: 10px;
-  background-color: black;
-  border: 3px solid red;
-  color: white;
-  border-radius: 5px;
-  width: 15rem;
-  height: 3rem;
-  
-  /* transition for hover */
-
-  transition: 0.2s ease-in-out;
-
+  padding: 0.5rem;
+  color: red;
 }
 
-.genre-select:focus {
-  border-color: blue;
-}
-
-.genre-select:hover {
+.genre-option:hover {
+  background-color: #e0e0e0;
   cursor: pointer;
-  transform: scale(1.05);
 }
-
-

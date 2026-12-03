@@ -1,15 +1,49 @@
 
-const genres = ["Action", "Comedy", "Drama", "Horror", "Romance", "Sci-Fi", "Thriller"];
+import { useState } from "react";
+import "../index.css";
 
+const genres = [
+    "Action",
+    "Comedy",
+    "Drama",
+    "Horror",
+    "Romance",
+    "Sci-Fi",
+    "Thriller"
+];
 
-export default function MovieGenre(){
-    return(
-        <>
-            <select className="genre-select">
-                {genres.map((genre, id) => (
-                    <option key={id}>{genre}</option>
-                ))}
-            </select>
-        </>
-    )
+export default function MovieGenre() {
+    const [isOpen, setIsOpen] = useState(false);
+    const [selectedGenre, setSelectedGenre] = useState("Genre");
+
+    return (
+        <div className="dropdown-container">
+
+            <button
+                className="genre-button"
+                onClick={() => setIsOpen(!isOpen)}
+            >
+                <span>{selectedGenre}</span>
+                <span>{isOpen ? "▲" : "▼"}</span>
+            </button>
+
+            {isOpen && (
+                <div className="genre-dropdown">
+                    {genres.map((genre) => (
+                        <div
+                            className="genre-option"
+                            key={genre}
+                            onClick={() => {
+                                setSelectedGenre(genre);
+                                setIsOpen(false);
+                            }}
+                        >
+                            {genre}
+                        </div>
+                    ))}
+                </div>
+            )}
+
+        </div>
+    );
 }
