@@ -1,4 +1,5 @@
 import React from "react";
+import "./index.css";
 import { Routes, Route } from "react-router-dom";
 import MovieList from "./pages/MovieList";
 import Index from "./pages/index";

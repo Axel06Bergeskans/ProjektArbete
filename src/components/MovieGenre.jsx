@@ -1,13 +1,13 @@
 
-genres = ["Action", "Comedy", "Drama", "Horror", "Romance", "Sci-Fi", "Thriller"];
+const genres = ["Action", "Comedy", "Drama", "Horror", "Romance", "Sci-Fi", "Thriller"];
 
 
-export default function MovieGenre(genres){
+export default function MovieGenre(){
     return(
         <>
-            <select>
-                {genres.map((genre) => (
-                    <option key={genre}>{genre}</option>
+            <select className="genre-select">
+                {genres.map((genre, id) => (
+                    <option key={id}>{genre}</option>
                 ))}
             </select>
         </>
