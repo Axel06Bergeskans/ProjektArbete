@@ -7,4 +7,18 @@
   border: 1px solid red;
   margin: 20px;
   cursor: pointer;
+  position: relative;
+}
+
+.favorite-btn {
+  background: none;
+  border: none;
+  color: red;
+  font-size: larger;
+  cursor: pointer;
+
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
 }
