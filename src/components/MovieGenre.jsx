@@ -3,6 +3,7 @@ import { useState, useContext } from "react";
 import "../index.css";
 
 const genres = [
+    "All Genres",
     "Action",
     "Comedy",
     "Drama",
