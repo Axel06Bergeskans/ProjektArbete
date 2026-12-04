@@ -77,3 +77,10 @@
   background-color: #e0e0e0;
   cursor: pointer;
 }
+
+/* site Theme */
+
+body {
+  background-color: rgb(43, 42, 42);
+  font-family: Arial, sans-serif;
+}
