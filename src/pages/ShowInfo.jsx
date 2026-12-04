@@ -1,6 +1,7 @@
 function ShowInfo () {
   return (
     <>
+      here comes details
     </>
   )
 }
