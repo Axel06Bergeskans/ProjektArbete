@@ -9,8 +9,8 @@ function ShowCard ({ show }) {
         <img src={show.image?.medium} alt={show.name}/>
         <h2>{show.name}</h2>
         <h3>{show.rating?.average}</h3>
-        <button className="favorite-btn"><FaRegHeart /></button>
       </Link>
+      <button className="favorite-btn" aria-label={`Add ${show.name} to favorites`}><FaRegHeart aria-hidden="true" /></button>
     </div>
   )
 }
