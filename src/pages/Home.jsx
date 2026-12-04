@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react"
 import ShowList from "../components/ShowList"
+import MovieGenre from "../components/MovieGenre"
 
 function Home() {
-
   const [shows, setShows] = useState([])
 
   useEffect(() => {
@@ -15,6 +15,7 @@ function Home() {
 
   return (
     <>
+        <MovieGenre />
         <ShowList shows={shows} />
     </>
   )
