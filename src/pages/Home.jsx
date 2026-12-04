@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import ShowCard from "../components/ShowCard"
+import ShowList from "../components/ShowList"
 
 function Home() {
 
@@ -15,9 +15,7 @@ function Home() {
 
   return (
     <>
-      {shows.map(show => (
-        <ShowCard key={show.id} show={show}/>
-      ))}
+        <ShowList shows={shows} />
     </>
   )
 }
