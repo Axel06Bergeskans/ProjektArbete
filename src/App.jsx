@@ -1,12 +1,20 @@
-import react from "react";
+import React from "react";
+import "./index.css";
 import { Routes, Route } from "react-router-dom";
+import { MovieProvider } from "./context/MovieContext";
+import Home from "./pages/Home";
+import ShowInfo from "./pages/ShowInfo";
 
-export default function App(){
-  return(
-      <>
+export default function App() {
+  return (
+    <>
+      <MovieProvider>
         <Routes>
-          <Route path="/" element={<index />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/shows/:id" element={<ShowInfo />} />
+
         </Routes>
-      </>
+      </MovieProvider>
+    </>
   )
 }
