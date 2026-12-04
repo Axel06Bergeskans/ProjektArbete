@@ -30,7 +30,7 @@ export default function MovieGenre() {
             {isOpen && (
                 <div className="genre-dropdown">
                     {genres.map((genre) => (
-                        <div
+                        <button
                             className="genre-option"
                             key={genre}
                             onClick={() => {
@@ -39,7 +39,7 @@ export default function MovieGenre() {
                             }}
                         >
                             {genre}
-                        </div>
+                        </button>
                     ))}
                 </div>
             )}
