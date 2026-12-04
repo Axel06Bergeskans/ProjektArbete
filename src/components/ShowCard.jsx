@@ -1,0 +1,18 @@
+import { Link } from "react-router-dom"
+import { FaHeart, FaRegHeart } from "react-icons/fa"
+
+function ShowCard ({ show }) {
+
+  return (
+    <div className="show-card">
+      <Link to={`/shows/${show.id}`}>
+        <img src={show.image?.medium} alt={show.name}/>
+        <h2>{show.name}</h2>
+        <h3>{show.rating?.average}</h3>
+      </Link>
+      <button className="favorite-btn" aria-label={`Add ${show.name} to favorites`}><FaRegHeart aria-hidden="true" /></button>
+    </div>
+  )
+}
+
+export default ShowCard
