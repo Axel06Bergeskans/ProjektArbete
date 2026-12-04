@@ -1,9 +1,12 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useContext } from "react"
 import ShowList from "../components/ShowList"
 import MovieGenre from "../components/MovieGenre"
+import { MovieContext } from "../context/MovieContext"
 
 function Home() {
   const [shows, setShows] = useState([])
+
+  const { selectedGenre } = useContext(MovieContext);
 
   useEffect(() => {
     fetch("https://api.tvmaze.com/shows")
@@ -13,10 +16,20 @@ function Home() {
       });
   }, []);
 
+  
+
+  
+  const filteredShows = selectedGenre.value === "Select Genre"
+    ? shows
+    : shows.filter((show) =>
+        show.genres.includes(selectedGenre.value)
+      );
+
+
   return (
     <>
         <MovieGenre />
-        <ShowList shows={shows} />
+        <ShowList shows={filteredShows} />
     </>
   );
 }
