@@ -9,7 +9,7 @@ function Home() {
     fetch("https://api.tvmaze.com/shows?page=0")
     .then(res => res.json())
     .then(data => {
-      setShows(data)
+      setShows(data.slice(0, 20))
     })
   },[])
 
