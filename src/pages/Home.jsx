@@ -7,18 +7,18 @@ function Home() {
 
   useEffect(() => {
     fetch("https://api.tvmaze.com/shows")
-    .then(res => res.json())
-    .then(data => {
-      setShows(data.slice(0, 20))
-    })
-  },[])
+      .then((res) => res.json())
+      .then((data) => {
+        setShows(data.slice(0, 20));
+      });
+  }, []);
 
   return (
     <>
         <MovieGenre />
         <ShowList shows={shows} />
     </>
-  )
+  );
 }
 
-export default Home
+export default Home;
