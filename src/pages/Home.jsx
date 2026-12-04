@@ -16,6 +16,7 @@ function Home() {
   return (
     <>
       <Navigation />
+
       <ShowList shows={shows} />
     </>
   );
