@@ -1,9 +1,9 @@
-import { useState, useEffect } from "react";
-import ShowList from "../components/ShowList";
-import Navigation from "../components/Navigation.jsx";
+import { useState, useEffect } from "react"
+import ShowList from "../components/ShowList"
+import MovieGenre from "../components/MovieGenre"
 
 function Home() {
-  const [shows, setShows] = useState([]);
+  const [shows, setShows] = useState([])
 
   useEffect(() => {
     fetch("https://api.tvmaze.com/shows")
@@ -15,8 +15,8 @@ function Home() {
 
   return (
     <>
-      <Navigation />
-      <ShowList shows={shows} />
+        <MovieGenre />
+        <ShowList shows={shows} />
     </>
   );
 }
