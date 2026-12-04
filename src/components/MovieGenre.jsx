@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import "../index.css";
+import { MovieContext } from "../context/MovieContext";
 
 const genres = [
     "Action",
@@ -14,7 +15,8 @@ const genres = [
 
 export default function MovieGenre() {
     const [isOpen, setIsOpen] = useState(false);
-    const [selectedGenre, setSelectedGenre] = useState("Genre");
+
+    const { selectedGenre, setSelectedGenre } = useContext(MovieContext);
 
     return (
         <div className="dropdown-container">
@@ -30,7 +32,7 @@ export default function MovieGenre() {
             {isOpen && (
                 <div className="genre-dropdown">
                     {genres.map((genre) => (
-                        <button
+                        <button 
                             className="genre-option"
                             key={genre}
                             onClick={() => {
