@@ -24,8 +24,9 @@ function Home() {
 
   return (
     <>
-      <Navigation />
-      <MovieGenre />
+      <Navigation>
+        <MovieGenre />
+      </Navigation>
       <ShowList shows={filteredShows} />
     </>
   );
