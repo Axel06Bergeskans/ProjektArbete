@@ -4,6 +4,15 @@
   margin: 0;
 }
 
+body {
+  color: white;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
 .navBar {
   display: flex;
   position: relative;

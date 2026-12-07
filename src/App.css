@@ -5,10 +5,40 @@
 }
 
 .show-card {
-  border: 1px solid red;
   margin: 20px;
   cursor: pointer;
   position: relative;
+  height: auto;
+  min-width: 0px;
+  text-align: left;
+
+  &:hover div {
+    opacity: 1;
+  }
+}
+
+.card-image {
+  position: relative;
+}
+
+.card-image img {
+  display: block;
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.show-card:hover .card-overlay {
+  opacity: 1;
 }
 
 .favorite-btn {
