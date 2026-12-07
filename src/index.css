@@ -4,33 +4,102 @@
   margin: 0;
 }
 
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
 .navBar {
   display: flex;
-  position: relative;
-  justify-content: flex-end;
   align-items: center;
+  gap: 2rem;
   width: 100%;
-  height: 10rem;
+  height: 5rem;
+  padding: 0 2rem;
+  box-sizing: border-box;
   background-color: black;
   color: white;
 }
 
+/* FlixNet Logo */
+
 .navTitle {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  font-size: 2rem;
+  font-weight: bold;
+  color: #e50914;
+  text-decoration: none;
 }
 
-.navButton {
+/* Navigation Links */
+
+.navLinks {
   display: flex;
-  justify-content: center;
   align-items: center;
-  width: 25%;
-  height: 100%;
-  background-color: red;
+  gap: 3rem;
+}
+
+.navLinks a,
+.navSearch {
   color: white;
-  border: none;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.navLinks a:hover,
+.navSearch:hover {
+  color: #999;
+}
+
+/* Search Icon */
+
+.navSearch {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
   cursor: pointer;
+}
+
+/* Navigation Dropdown */
+
+.navBar .dropdown-container {
+  position: relative;
+  width: 15rem;
+  background-color: transparent;
+}
+
+.navBar .dropdown-container button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 2.5rem;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  font-size: 1rem;
+  background-color: rgb(36, 36, 36);
+  color: red;
+  border: 2px solid #666;
+  border-radius: 0;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.navBar .dropdown-container button:hover {
+  color: #999;
+}
+
+.navBar .genre-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 25rem;
+  height: auto;
+  padding: 1rem;
+  box-sizing: border-box;
+  background-color: #242424;
+  border-radius: 0.5rem;
+  z-index: 100;
 }
 
 /* Dropdown Menu Styles */
@@ -85,4 +154,5 @@ body {
   min-height: 100vh;
   background-color: rgb(43, 42, 42);
   font-family: Arial, sans-serif;
+  color: white;
 }
