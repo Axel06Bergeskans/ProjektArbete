@@ -4,6 +4,11 @@
   margin: 0;
 }
 
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
 /* Navigation Bar */
 
 .navBar {
@@ -151,4 +156,5 @@ body {
   min-height: 100vh;
   background-color: rgb(43, 42, 42);
   font-family: Arial, sans-serif;
+  color: white;
 }
