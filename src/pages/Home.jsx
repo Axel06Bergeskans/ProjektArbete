@@ -1,10 +1,11 @@
-import { useState, useEffect, useContext } from "react"
-import ShowList from "../components/ShowList"
-import MovieGenre from "../components/MovieGenre"
-import { MovieContext } from "../context/MovieContext"
+import { useState, useEffect, useContext } from "react";
+import ShowList from "../components/ShowList";
+import MovieGenre from "../components/MovieGenre";
+import { MovieContext } from "../context/MovieContext";
+import Navigation from "../components/Navigation.jsx";
 
 function Home() {
-  const [shows, setShows] = useState([])
+  const [shows, setShows] = useState([]);
 
   const { selectedGenre } = useContext(MovieContext);
 
@@ -16,20 +17,16 @@ function Home() {
       });
   }, []);
 
-  
-
-  
-  const filteredShows = selectedGenre.value === "Select Genre"
-    ? shows
-    : shows.filter((show) =>
-        show.genres.includes(selectedGenre.value)
-      );
-
+  const filteredShows =
+    selectedGenre.value === "Select Genre"
+      ? shows
+      : shows.filter((show) => show.genres.includes(selectedGenre.value));
 
   return (
     <>
-        <MovieGenre />
-        <ShowList shows={filteredShows} />
+      <Navigation />
+      <MovieGenre />
+      <ShowList shows={filteredShows} />
     </>
   );
 }
