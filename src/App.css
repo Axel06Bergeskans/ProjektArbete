@@ -11,18 +11,24 @@
   height: auto;
   min-width: 0px;
   text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
 
-  &:hover div {
-    opacity: 1;
-  }
+.show-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
 }
 
 .card-image {
   position: relative;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .card-image img {
   display: block;
+  width: 250px;
+  height: auto;
 }
 
 .card-overlay {
@@ -31,7 +37,8 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 10px;
+  padding-left: 10px;
+  padding-bottom: 20px;
   background: rgba(0, 0, 0, 0.6);
   opacity: 0;
   transition: opacity 0.3s ease;
