@@ -81,7 +81,8 @@
 /* site Theme */
 
 body {
-  display: flex;
+  width: 100%;
+  min-height: 100vh;
   background-color: rgb(43, 42, 42);
   font-family: Arial, sans-serif;
 }
