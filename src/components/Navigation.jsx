@@ -2,6 +2,7 @@ import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { MovieContext } from "../context/MovieContext";
 import MovieGenre from "./MovieGenre";
+import SearchBar from "./searchBar";
 
 export default function Navigation() {
   const { setSelectedGenre } = useContext(MovieContext);
@@ -27,6 +28,8 @@ export default function Navigation() {
         <MovieGenre />
 
         <Link to="/my-collection">My Collection</Link>
+
+        <SearchBar />
       </div>
     </nav>
   );

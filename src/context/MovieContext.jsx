@@ -12,7 +12,7 @@ export function MovieProvider({ children }) {
                 selectedGenre,
                 setSelectedGenre,
                 searchQuery,
-                setSearchQuery
+                setSearchQuery,
             }}
         >
             {children}
