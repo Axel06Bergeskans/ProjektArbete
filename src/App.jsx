@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import ShowInfo from "./pages/ShowInfo";
 import Favorite from "./components/Favorite"; 
 
+import NotFound from "./pages/NotFound";
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/shows/:id" element={<ShowInfo />} />
           <Route path="/my-collection" element={<Favorite />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </MovieProvider>
     </>
