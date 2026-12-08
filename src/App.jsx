@@ -4,6 +4,8 @@ import { Routes, Route } from "react-router-dom";
 import { MovieProvider } from "./context/MovieContext";
 import Home from "./pages/Home";
 import ShowInfo from "./pages/ShowInfo";
+import Favorite from "./components/Favorite"; 
+
 
 export default function App() {
   return (
@@ -12,6 +14,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/shows/:id" element={<ShowInfo />} />
+          <Route path="/my-collection" element={<Favorite />} />
         </Routes>
       </MovieProvider>
     </>
