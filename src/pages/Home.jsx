@@ -1,6 +1,5 @@
 import { useState, useEffect, useContext } from "react";
 import ShowList from "../components/ShowList";
-import MovieGenre from "../components/MovieGenre";
 import { MovieContext } from "../context/MovieContext";
 import Navigation from "../components/Navigation.jsx";
 
@@ -24,9 +23,7 @@ function Home() {
 
   return (
     <>
-      <Navigation>
-        <MovieGenre />
-      </Navigation>
+      <Navigation />
       <ShowList shows={filteredShows} />
     </>
   );

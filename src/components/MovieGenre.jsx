@@ -30,7 +30,6 @@ export default function MovieGenre() {
                 onClick={() => setIsOpen(!isOpen)}
             >
                 <span>{selectedGenre.label}</span>
-
                 <span>{isOpen ? "▲" : "▼"}</span>
             </button>
 
