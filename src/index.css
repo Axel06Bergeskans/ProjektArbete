@@ -1,150 +1,21 @@
+:root {
+  --bg:rgb(43, 42, 42);
+  --text:white;
+  --navbar-bg: black;
+  --dropdown-btn: rgb(36, 36, 36);
+  --dropdown-text: red;
+  --favorite: red;
+  --logo: #e50914;
+  --hover: #999;
+  --border: #666;
+  --genre-bg: #242424;
+}
+
+
 *,
 ::before,
 ::after {
   margin: 0;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.navBar {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  width: 100%;
-  height: 5rem;
-  padding: 0 2rem;
-  box-sizing: border-box;
-  background-color: black;
-  color: white;
-}
-
-/* FlixNet Logo */
-
-.navTitle {
-  font-size: 2rem;
-  font-weight: bold;
-  color: #e50914;
-  text-decoration: none;
-}
-
-/* Navigation Links */
-
-.navLinks {
-  display: flex;
-  align-items: center;
-  gap: 3rem;
-}
-
-.navLinks a,
-.navSearch {
-  color: white;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.navLinks a:hover,
-.navSearch:hover {
-  color: #999;
-}
-
-/* Search Icon */
-
-.navSearch {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-}
-
-/* Navigation Dropdown */
-
-.navBar .dropdown-container {
-  position: relative;
-  width: 15rem;
-  background-color: transparent;
-}
-
-.navBar .dropdown-container button {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  height: 2.5rem;
-  padding: 0.5rem;
-  box-sizing: border-box;
-  font-size: 1rem;
-  background-color: rgb(36, 36, 36);
-  color: red;
-  border: 2px solid #666;
-  border-radius: 0;
-  gap: 0.5rem;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.navBar .dropdown-container button:hover {
-  color: #999;
-}
-
-.navBar .genre-dropdown {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 25rem;
-  height: auto;
-  padding: 1rem;
-  box-sizing: border-box;
-  background-color: #242424;
-  border-radius: 0.5rem;
-  z-index: 100;
-}
-
-/* Dropdown Menu Styles */
-
-.dropdown-container {
-  display: flex;
-  flex-direction: column;
-  width: 25rem;
-  height: auto;
-  background-color: rgb(36, 36, 36);
-}
-
-.dropdown-container button {
-  display: flex;
-  height: 2.5rem;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 1rem;
-  padding: 0.5rem;
-  background-color: rgb(36, 36, 36);
-  color: red;
-  cursor: pointer;
-}
-
-.genre-dropdown {
-  display: grid;
-  height: 10rem;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
-  text-align: center;
-  padding: 0.5rem;
-}
-
-.genre-option {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 1rem;
-  padding: 0.5rem;
-  color: red;
-}
-
-.genre-option:hover {
-  background-color: #e0e0e0;
-  cursor: pointer;
 }
 
 /* site Theme */
@@ -152,7 +23,13 @@ a {
 body {
   width: 100%;
   min-height: 100vh;
-  background-color: rgb(43, 42, 42);
+  background-color: var(--bg);
   font-family: Arial, sans-serif;
-  color: white;
+  color: var(--text);
 }
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
