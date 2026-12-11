@@ -1,3 +1,140 @@
+/* FlixNet Logo */
+
+.navTitle {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--logo);
+  text-decoration: none;
+}
+
+/* Navigation bar */
+
+.navBar {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  height: 5rem;
+  padding: 0 2rem;
+  box-sizing: border-box;
+  background-color: var(--navbar-bg);
+  color: var(--text);
+}
+
+/* Navigation Links */
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.navLinks a,
+.navSearch {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.navLinks a:hover,
+.navSearch:hover {
+  color: var(--hover);
+}
+
+/* Search Icon */
+
+.navSearch {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Navigation Dropdown */
+
+.navBar .dropdown-container {
+  position: relative;
+  width: 15rem;
+  background-color: transparent;
+}
+
+.navBar .dropdown-container button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 2.5rem;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  font-size: 1rem;
+  background-color: var(--dropdown-btn);
+  color: var(--dropdown-text);
+  border: 2px solid var(--border);
+  border-radius: 0;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.navBar .dropdown-container button:hover {
+  color: var(--hover);
+}
+
+.navBar .genre-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 25rem;
+  height: auto;
+  padding: 1rem;
+  box-sizing: border-box;
+  background-color: var(--genre-bg);
+  border-radius: 0.5rem;
+  z-index: 100;
+}
+
+/* Dropdown Menu Styles */
+
+.dropdown-container {
+  display: flex;
+  flex-direction: column;
+  width: 25rem;
+  height: auto;
+}
+
+.dropdown-container button {
+  display: flex;
+  height: 2.5rem;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.genre-dropdown {
+  display: grid;
+  height: 10rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.genre-option {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  padding: 0.5rem;
+}
+
+.genre-option:hover {
+  background-color: var(--hover);
+  cursor: pointer;
+}
+
+/* ShowCard */
+
 .show-list {
   display: flex;
   justify-content: center;
@@ -15,6 +152,7 @@
   text-align: left;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   margin: 0;
+  color: var(--text);
 }
 
 .show-card:hover,
@@ -52,10 +190,12 @@
   opacity: 1;
 }
 
+/* Favorite button */
+
 .favorite-btn {
   background: none;
   border: none;
-  color: red;
+  color: var(--favorite);
   font-size: larger;
   cursor: pointer;
 
@@ -64,6 +204,8 @@
   right: 10px;
   z-index: 1;
 }
+
+/* Not found page */
 
 .not-found {
   display: flex;
