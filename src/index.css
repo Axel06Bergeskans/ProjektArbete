@@ -1,9 +1,24 @@
+:root {
+  --bg:rgb(43, 42, 42);
+  --text:white;
+  --navbar-bg: black;
+  --dropdown-btn: rgb(36, 36, 36);
+  --dropdown-text: red;
+  --favorite: red;
+  --logo: #e50914;
+  --hover: #999;
+  --border: #666;
+  --genre-bg: #242424;
+}
+
+
 *,
 ::before,
 ::after {
   margin: 0;
 }
 
+<<<<<<< HEAD
 a {
   text-decoration: none;
   color: inherit;
@@ -167,12 +182,20 @@ a {
   color: black;
 }
 
+=======
+>>>>>>> 1daacc4cca36f9d17e1d390f72e6770dca1bb67f
 /* site Theme */
 
 body {
   width: 100%;
   min-height: 100vh;
-  background-color: rgb(43, 42, 42);
+  background-color: var(--bg);
   font-family: Arial, sans-serif;
-  color: white;
+  color: var(--text);
 }
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
