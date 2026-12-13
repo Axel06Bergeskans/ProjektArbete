@@ -213,3 +213,73 @@
   align-items: center;
   justify-content: center;
 }
+
+/* My Collection (Favorite page) */
+.favorite-page {
+  background-color: #141414;
+  min-height: 100vh;
+  color: #ffffff;
+}
+
+.favorite-section {
+  padding: 24px;
+}
+
+.favorite-back-link {
+  color: #e50914;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.favorite-back-link:hover {
+  text-decoration: underline;
+}
+
+.favorite-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.favorite-review-form {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.favorite-input {
+  background-color: #222222;
+  color: #ffffff;
+  border: 1px solid #444444;
+  border-radius: 4px;
+  padding: 6px;
+}
+
+.favorite-error {
+  color: #e50914;
+  margin: 0;
+}
+
+.favorite-success {
+  color: #46d369;
+  margin: 0;
+}
+
+.favorite-save-btn {
+  background-color: #e50914;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.favorite-save-btn:hover {
+  opacity: 0.9;
+}
+
+.favorite-saved-review {
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
