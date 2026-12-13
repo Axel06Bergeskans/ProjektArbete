@@ -18,7 +18,7 @@ function ShowCard ({ show }) {
         </div>
       </div>
       </Link>
-<button
+      <button
         type="button"
         className="favorite-btn"
         aria-label={

@@ -1,8 +1,8 @@
 import { useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { MovieContext } from "../context/MovieContext";
-import ShowCard from "./ShowCard";
-import Navigation from "./Navigation";
+import ShowCard from "../components/ShowCard";
+import Navigation from "../components/Navigation";
 
 const STORAGE_REVIEWS_KEY = "flixnet_roll4_reviews";
 
@@ -92,27 +92,21 @@ export default function Favorite() {
   };
 
   return (
-    <div style={{ backgroundColor: "#141414", minHeight: "100vh", color: "white" }}>
+    <div className="favorite-page">
       <Navigation />
 
-      <section style={{ padding: "24px" }}>
+      <section className="favorite-section">
         <h2>My Collection</h2>
 
         {favorites.length === 0 ? (
-          <div>
+          <div className="favorite-empty">
             <p>You don&apos;t have any favorites yet.</p>
-            <Link to="/" style={{ color: "#e50914" }}>
+            <Link to="/" className="favorite-back-link">
               Back to overview
             </Link>
           </div>
         ) : (
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-              gap: "20px",
-            }}
-          >
+          <div className="favorite-grid">
             {favorites.map((show) => {
               const noteValue =
                 formInputs[show.id]?.note ?? reviews[show.id]?.note ?? "";
@@ -121,48 +115,33 @@ export default function Favorite() {
               const savedReview = reviews[show.id];
 
               return (
-                <div key={show.id}>
+                <div key={show.id} className="favorite-item">
                   <ShowCard show={show} />
 
                   <form
                     onSubmit={(e) => handleSaveReview(e, show.id)}
                     noValidate
-                    style={{
-                      marginTop: "10px",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "8px",
-                    }}
+                    className="favorite-review-form"
                   >
                     <label htmlFor={`note-${show.id}`}>Your note:</label>
                     <textarea
                       id={`note-${show.id}`}
+                      className="favorite-input"
                       value={noteValue}
                       onChange={(e) =>
                         handleFieldChange(show.id, "note", e.target.value)
                       }
                       placeholder="Write your own note about this show..."
-                      style={{
-                        backgroundColor: "#222",
-                        color: "white",
-                        border: "1px solid #444",
-                        padding: "6px",
-                      }}
                     />
 
                     <label htmlFor={`rating-${show.id}`}>Your rating (1-5):</label>
                     <select
                       id={`rating-${show.id}`}
+                      className="favorite-input"
                       value={ratingValue}
                       onChange={(e) =>
                         handleFieldChange(show.id, "rating", e.target.value)
                       }
-                      style={{
-                        backgroundColor: "#222",
-                        color: "white",
-                        border: "1px solid #444",
-                        padding: "6px",
-                      }}
                     >
                       <option value="">Select rating (1-5)</option>
                       <option value="1">1</option>
@@ -173,33 +152,24 @@ export default function Favorite() {
                     </select>
 
                     {formErrors[show.id] && (
-                      <p style={{ color: "#e50914", margin: 0 }} role="alert">
+                      <p className="favorite-error" role="alert">
                         {formErrors[show.id]}
                       </p>
                     )}
 
                     {savedMessage[show.id] && (
-                      <p style={{ color: "#46d369", margin: 0 }}>
+                      <p className="favorite-success">
                         {savedMessage[show.id]}
                       </p>
                     )}
 
-                    <button
-                      type="submit"
-                      style={{
-                        backgroundColor: "#e50914",
-                        color: "white",
-                        border: "none",
-                        padding: "8px",
-                        cursor: "pointer",
-                      }}
-                    >
+                    <button type="submit" className="favorite-save-btn">
                       Save note &amp; rating
                     </button>
                   </form>
 
                   {savedReview && (
-                    <div style={{ marginTop: "8px", fontSize: "0.9rem" }}>
+                    <div className="favorite-saved-review">
                       <p>
                         <strong>Rating:</strong> {savedReview.rating} / 5
                       </p>

@@ -4,7 +4,7 @@ import { Routes, Route } from "react-router-dom";
 import { MovieProvider } from "./context/MovieContext";
 import Home from "./pages/Home";
 import ShowInfo from "./pages/ShowInfo";
-import Favorite from "./components/Favorite"; 
+import Favorite from "./pages/Favorite"; 
 
 import NotFound from "./pages/NotFound";
 
