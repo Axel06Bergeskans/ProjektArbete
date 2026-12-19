@@ -215,18 +215,13 @@
 }
 
 /* My Collection (Favorite page) */
-.favorite-page {
-  background-color: #141414;
-  min-height: 100vh;
-  color: #ffffff;
-}
 
 .favorite-section {
   padding: 24px;
 }
 
 .favorite-back-link {
-  color: #e50914;
+  color: var(--logo);
   text-decoration: none;
   font-weight: 600;
 }
@@ -248,27 +243,19 @@
   gap: 8px;
 }
 
-.favorite-input {
-  background-color: #222222;
-  color: #ffffff;
-  border: 1px solid #444444;
-  border-radius: 4px;
-  padding: 6px;
-}
-
 .favorite-error {
-  color: #e50914;
+  color: var(--favorite);
   margin: 0;
 }
 
 .favorite-success {
-  color: #46d369;
+  color: var(--text);
   margin: 0;
 }
 
 .favorite-save-btn {
-  background-color: #e50914;
-  color: #ffffff;
+  background-color: var(--logo);
+  color: var(--text);
   border: none;
   border-radius: 4px;
   padding: 8px;
