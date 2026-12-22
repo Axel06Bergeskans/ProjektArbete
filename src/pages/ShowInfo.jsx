@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import Navigation from "../components/Navigation.jsx";
 import "./ShowInfo.css";
 
@@ -26,6 +26,12 @@ function ShowInfo() {
   return (
     <div className="show-details-page">
       <Navigation />
+
+      <div className="show-back-container">
+        <Link to="/" className="show-back-button">
+          ← Back to shows
+        </Link>
+      </div>
 
       <main className="show-details">
         {error ? (
