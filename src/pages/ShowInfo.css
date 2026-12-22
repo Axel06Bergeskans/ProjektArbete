@@ -1,0 +1,54 @@
+/* Page Layout */
+
+.show-details-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: white;
+}
+
+/* Show Details Layout */
+
+.show-details {
+  display: flex;
+  align-items: flex-start;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  color: black;
+  box-sizing: border-box;
+}
+
+/* Show Poster */
+
+.show-poster {
+  width: 300px;
+  max-width: 100%;
+  border-radius: 12px;
+}
+
+/* Show Information */
+
+.show-information {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.show-information h1 {
+  font-size: 3rem;
+}
+
+.show-information p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 768px) {
+  .show-details {
+    flex-direction: column;
+    align-items: center;
+  }
+}
