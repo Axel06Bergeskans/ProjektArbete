@@ -44,10 +44,51 @@ function ShowInfo() {
 
             <div className="show-information">
               <h1>{show.name}</h1>
-              <p>Rating: {show.rating?.average ?? "N/A"}</p>
-              <p>Genres: {show.genres.join(", ")}</p>
-              <p>Language: {show.language}</p>
-              <p>Status: {show.status}</p>
+
+              <p className="show-rating">
+                ★ {show.rating?.average ?? "N/A"}/10
+              </p>
+
+              <div className="show-genres">
+                {show.genres.map((genre) => (
+                  <span className="show-genre" key={genre}>
+                    {genre}
+                  </span>
+                ))}
+              </div>
+
+              <div className="show-summary">
+                <h2>Overview</h2>
+                <p>
+                  {show.summary
+                    ? new DOMParser().parseFromString(show.summary, "text/html")
+                        .body.textContent
+                    : "No description available."}
+                </p>
+              </div>
+
+              <div className="show-metadata">
+                <p>
+                  <strong>Language:</strong> {show.language ?? "N/A"}
+                </p>
+                <p>
+                  <strong>Status:</strong> {show.status ?? "N/A"}
+                </p>
+                <p>
+                  <strong>Premiered:</strong> {show.premiered ?? "N/A"}
+                </p>
+                <p>
+                  <strong>Ended:</strong> {show.ended ?? "N/A"}
+                </p>
+                <p>
+                  <strong>Runtime:</strong>{" "}
+                  {show.runtime ? `${show.runtime} min` : "N/A"}
+                </p>
+                <p>
+                  <strong>Network:</strong>{" "}
+                  {show.network?.name ?? show.webChannel?.name ?? "N/A"}
+                </p>
+              </div>
             </div>
           </>
         )}
