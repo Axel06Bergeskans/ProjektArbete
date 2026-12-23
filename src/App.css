@@ -214,6 +214,17 @@
   justify-content: center;
 }
 
+/* Error message */
+
+.error-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  color: var(--favorite);
+}
+
 /* My Collection (Favorite page) */
 
 .favorite-section {
