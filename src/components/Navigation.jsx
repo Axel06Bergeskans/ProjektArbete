@@ -54,11 +54,9 @@ export default function Navigation() {
           Home
         </Link>
 
-        <MovieGenre />
+        <Link to="/my-collection">My Collection</Link>
 
-        <Link to="/my-collection" onClick={closeMenu}>
-          My Collection
-        </Link>
+        <MovieGenre />
 
         <SearchBar />
       </div>

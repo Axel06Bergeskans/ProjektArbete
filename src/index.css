@@ -1,6 +1,7 @@
+
 :root {
-  --bg:rgb(43, 42, 42);
-  --text:white;
+  --bg: rgb(43, 42, 42);
+  --text: white;
   --navbar-bg: black;
   --dropdown-btn: rgb(36, 36, 36);
   --dropdown-text: red;
@@ -11,18 +12,20 @@
   --genre-bg: #242424;
 }
 
-
 *,
 ::before,
 ::after {
   margin: 0;
 }
 
-<<<<<<< HEAD
+/* Global links */
+
 a {
   text-decoration: none;
   color: inherit;
 }
+
+/* Navigation Bar */
 
 .navBar {
   display: flex;
@@ -32,7 +35,7 @@ a {
   height: 5rem;
   padding: 0 2rem;
   box-sizing: border-box;
-  background-color: black;
+  background-color: var(--navbar-bg);
 }
 
 /* FlixNet Logo */
@@ -40,7 +43,7 @@ a {
 .navTitle {
   font-size: 2rem;
   font-weight: bold;
-  color: #e50914;
+  color: var(--logo);
   text-decoration: none;
 }
 
@@ -61,7 +64,7 @@ a {
 
 .navLinks a:hover,
 .navSearch:hover {
-  color: #999;
+  color: var(--hover);
 }
 
 /* Search Icon */
@@ -90,9 +93,9 @@ a {
   padding: 0.5rem;
   box-sizing: border-box;
   font-size: 1rem;
-  background-color: rgb(36, 36, 36);
-  color: red;
-  border: 2px solid #666;
+  background-color: var(--dropdown-btn);
+  color: var(--dropdown-text);
+  border: 2px solid var(--border);
   border-radius: 0;
   gap: 0.5rem;
   cursor: pointer;
@@ -100,7 +103,7 @@ a {
 }
 
 .navBar .dropdown-container button:hover {
-  color: #999;
+  color: var(--hover);
 }
 
 .navBar .genre-dropdown {
@@ -111,7 +114,7 @@ a {
   height: auto;
   padding: 1rem;
   box-sizing: border-box;
-  background-color: #242424;
+  background-color: var(--genre-bg);
   border-radius: 0.5rem;
   z-index: 100;
 }
@@ -123,7 +126,7 @@ a {
   flex-direction: column;
   width: 25rem;
   height: auto;
-  background-color: rgb(36, 36, 36);
+  background-color: var(--dropdown-btn);
 }
 
 .dropdown-container button {
@@ -133,8 +136,8 @@ a {
   align-items: center;
   font-size: 1rem;
   padding: 0.5rem;
-  background-color: rgb(36, 36, 36);
-  color: red;
+  background-color: var(--dropdown-btn);
+  color: var(--dropdown-text);
   cursor: pointer;
 }
 
@@ -153,7 +156,7 @@ a {
   align-items: center;
   font-size: 1rem;
   padding: 0.5rem;
-  color: red;
+  color: var(--dropdown-text);
 }
 
 .genre-option:hover {
@@ -181,9 +184,7 @@ a {
   color: black;
 }
 
-=======
->>>>>>> 1daacc4cca36f9d17e1d390f72e6770dca1bb67f
-/* site Theme */
+/* Site Theme */
 
 body {
   width: 100%;
@@ -192,9 +193,3 @@ body {
   font-family: Arial, sans-serif;
   color: var(--text);
 }
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
