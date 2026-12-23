@@ -10,6 +10,7 @@
 /* Navigation bar */
 
 .navBar {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 2rem;
@@ -19,6 +20,18 @@
   box-sizing: border-box;
   background-color: var(--navbar-bg);
   color: var(--text);
+}
+
+/* Hamburger (mobile only) */
+
+.hamburger {
+  display: none;
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.5rem;
+  cursor: pointer;
 }
 
 /* Navigation Links */
@@ -212,6 +225,42 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+
+/* Mobile navigation */
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+    align-items: center;
+  }
+
+  .navLinks {
+    display: none;
+    position: absolute;
+    top: 5rem;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+    background-color: var(--navbar-bg);
+    z-index: 200;
+  }
+
+  .navLinks.open {
+    display: flex;
+  }
+
+  /* Two cards per row on mobile */
+  .show-card {
+    width: calc(50% - 5px);
+  }
+
+  .card-image img {
+    width: 100%;
+  }
 }
 
 /* Error message */
