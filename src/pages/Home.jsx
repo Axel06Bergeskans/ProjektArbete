@@ -1,13 +1,12 @@
 import { useState, useEffect, useContext } from "react";
 import ShowList from "../components/ShowList";
-import MovieGenre from "../components/MovieGenre";
 import { MovieContext } from "../context/MovieContext";
 import Navigation from "../components/Navigation.jsx";
 
 function Home() {
   const [shows, setShows] = useState([]);
 
-  const { selectedGenre } = useContext(MovieContext);
+  const { selectedGenre, searchQuery } = useContext(MovieContext);
 
   useEffect(() => {
     fetch("https://api.tvmaze.com/shows")
@@ -17,16 +16,18 @@ function Home() {
       });
   }, []);
 
-  const filteredShows =
+  const genreFilteredShows =
     selectedGenre.value === "Select Genre"
       ? shows
       : shows.filter((show) => show.genres.includes(selectedGenre.value));
 
+  const filteredShows = genreFilteredShows.filter((show) =>
+    (show.name ?? "").toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <>
-      <Navigation>
-        <MovieGenre />
-      </Navigation>
+      <Navigation />
       <ShowList shows={filteredShows} />
     </>
   );
