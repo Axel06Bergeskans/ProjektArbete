@@ -1,78 +1,178 @@
-# React + Vite
+# FlixNet – TV Shows Web Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Frontend 2 – WEBB26
 
-Currently, two official plugins are available:
+FlixNet is a React application built with Vite and React Router
+that fetches and displays TV shows from the TVmaze API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Users can browse TV shows, filter by genre, search for titles,
+view detailed show information, save favorites, and write
+personal notes and ratings.
 
-## React Compiler
+## Features
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- Browse TV shows
+- Search shows by title
+- Filter shows by genre
+- View detailed show information
+- Add and remove favorites
+- Write personal notes and ratings (1–5)
+- Persistent storage using localStorage
+- Responsive design
+- Loading states and error handling
+- Custom 404 page
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Technologies
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-
-# TV Shows – Web Application (Frontend 2, WEBB26)
-
-A React application built with Vite and React Router that fetches and displays TV shows from an external API. Users can browse shows, view detailed information, search for titles, and save favorites.
+- React
+- Vite
+- JavaScript
+- CSS
+- React Router
+- React Icons
+- Lottie React
+- TVmaze API
+- localStorage
 
 ## API
 
-This project uses the **TVmaze API** (no API key or authentication required):
-- **Documentation:** https://www.tvmaze.com/api
-- **List of shows:** `https://api.tvmaze.com/shows`
-- **Show details:** `https://api.tvmaze.com/shows/:id`
-- **Search shows:** `https://api.tvmaze.com/search/shows?q=:query`
+This project uses the TVmaze API.
+No API key or authentication is required.
 
----
+- Documentation: https://www.tvmaze.com/api
+- List of shows: `https://api.tvmaze.com/shows`
+- Show details: `https://api.tvmaze.com/shows/:id`
 
-## Roles and Routes
+Search and genre filtering are handled locally using
+the fetched TV show data.
 
-| Role | Assigned To | Responsibility | Route |
-| :--- | :--- | :--- | :--- |
-| **Role 1: Overview** | Asako | Home page listing TV shows, shared `Card` component, and `Header` navigation | `/` |
-| **Role 2: Detail View** | Roder | Detail page for a single TV show (`useParams`), back button, and favorite button | `/show/:id` |
-| **Role 3: Search** | Axel | Search form and search results view | `/search` |
-| **Role 4: My Collection** | Furkan | User's saved favorites and a form for personal notes and ratings (1–5) | `/my-collection` |
+## Roles and Responsibilities
 
-*Additional routes:* `*` renders a 404 page for non-existent paths.
+| Role                  | Assigned To | Responsibility                                                                                                                    |
+| --------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Role 1: Overview      | Asako       | Home page, show listing and shared ShowCard component                                                                             |
+| Role 2: Detail View   | Roder       | Navigation, dynamic show details, API fetching, poster, overview, rating, genres, metadata, back navigation and responsive layout |
+| Role 3: Search        | Axel        | Search functionality and filtering of TV shows                                                                                    |
+| Role 4: My Collection | Furkan      | Favorite collection, personal notes, ratings and persistent storage                                                               |
 
----
+## Routes
 
-## Contract (Shared Components & State)
+| Route            | Component    | Description                                 |
+| ---------------- | ------------ | ------------------------------------------- |
+| `/`              | Home.jsx     | Browse, search and filter TV shows          |
+| `/shows/:id`     | ShowInfo.jsx | Detailed information about a selected show  |
+| `/my-collection` | Favorite.jsx | Saved favorites, personal notes and ratings |
+| `*`              | NotFound.jsx | Custom 404 page                             |
 
-### `Card` Component (Owned by Role 1)
-Used across all roles to display TV shows in lists.
+## Shared Components and State
 
-**Props received by `Card`:**
-- `id` (number/string) – Unique ID of the TV show (used for linking to `/show/:id` and favorite actions)
-- `title` (string) – Name of the TV show (`show.name`)
-- `image` (string) – URL to the cover image (`show.image?.medium`), with a fallback if missing
+### ShowCard Component
 
-**Displayed on the card:**
-- Cover image, title and a clickable link navigating to the detail view (`/show/:id`).
+The ShowCard component is used to display TV shows
+on the home page and in My Collection.
 
-### Favorites (`App.jsx` State / `FavoritesContext`)
-Manages the user's saved TV shows across the application and persists data in `localStorage`.
+**Props:**
+
+- `show` (object) – Contains information about a TV show.
+
+**Displayed information and functionality:**
+
+- Show poster
+- Show title
+- Show rating
+- Link to the detail page
+- Favorite toggle button
+
+### MovieContext
+
+MovieContext manages shared application state
+throughout the application.
 
 **Available values and functions:**
-- `favorites` (array) – List of saved TV show objects 
-- `addFavorite(show)` – Adds a TV show to favorites
-- `removeFavorite(id)` – Removes a TV show from favorites by `id`
-- `isFavorite(id)` – Returns `true` or `false` depending on whether the show is already saved
-- *(For Role 4)* `updateFavoriteDetails(id, note)` 
 
----
+- `selectedGenre` – Currently selected genre.
+- `setSelectedGenre` – Updates the selected genre.
+- `searchQuery` – Current search input.
+- `setSearchQuery` – Updates the search input.
+- `favorites` – Array of saved TV shows.
+- `toggleFavorite(show)` – Adds or removes a show.
+- `isFavorite(id)` – Checks whether a show is saved.
+
+Favorites are persisted using localStorage.
+
+## Detail View
+
+The detail view uses `useParams` to retrieve the show ID
+from the URL and fetches the corresponding data from TVmaze.
+
+The detail page displays:
+
+- Show title and poster
+- Average rating
+- Genres
+- Overview
+- Language
+- Status
+- Premiere and end dates
+- Runtime
+- Network or streaming platform
+
+The page also includes loading states, error handling,
+back navigation and a responsive layout.
+
+## My Collection
+
+Users can save TV shows to their personal collection
+and remove them at any time.
+
+For each saved show, users can:
+
+- Write personal notes
+- Select a rating between 1 and 5
+- Save and update their review
+
+Favorites and reviews are stored in localStorage
+and remain available after refreshing the application.
+
+## Styling
+
+The application uses shared CSS variables defined
+in `index.css` to maintain a consistent visual theme.
+
+Individual components use CSS for their specific
+layout and styling requirements.
 
 ## Local Setup and Installation
 
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/Axel06Bergeskans/ProjektArbete.git](https://github.com/Axel06Bergeskans/ProjektArbete.git)
-   cd ProjektArbete
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Axel06Bergeskans/ProjektArbete.git
+cd ProjektArbete
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in the terminal.
+
+### 4. Build for production
+
+```bash
+npm run build
+```
+
+### 5. Preview the production build
+
+```bash
+npm run preview
+```
