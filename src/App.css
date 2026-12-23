@@ -225,3 +225,97 @@
   color: var(--favorite);
 }
 
+/* My Collection (Favorite page) */
+
+.favorite-section {
+  padding: 24px;
+}
+
+.favorite-back-link {
+  color: var(--logo);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.favorite-back-link:hover {
+  text-decoration: underline;
+}
+
+.favorite-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.favorite-card {
+  background-color: var(--genre-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.favorite-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--hover);
+}
+
+.favorite-review-form {
+ margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.favorite-review-form textarea,
+.favorite-review-form select {
+  background-color: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px;
+  font-family: inherit;
+}
+
+.favorite-review-form textarea:focus,
+.favorite-review-form select:focus {
+  outline: none;
+  border-color: var(--logo);
+}
+
+.favorite-error {
+  color: var(--favorite);
+  margin: 0;
+}
+
+.favorite-success {
+  color: var(--text);
+  margin: 0;
+}
+
+.favorite-save-btn {
+  background-color: var(--logo);
+  color: var(--text);
+  border: none;
+  border-radius: 4px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.favorite-save-btn:hover {
+  opacity: 0.9;
+}
+
+.favorite-saved-review {
+  margin-top: 8px;
+  padding: 8px;
+  background-color: var(--bg);
+  border-left: 3px solid var(--logo);
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
