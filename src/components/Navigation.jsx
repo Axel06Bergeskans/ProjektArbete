@@ -25,9 +25,9 @@ export default function Navigation() {
           Home
         </Link>
 
-        <MovieGenre />
-
         <Link to="/my-collection">My Collection</Link>
+
+        <MovieGenre />
 
         <SearchBar />
       </div>
