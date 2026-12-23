@@ -236,11 +236,45 @@
   gap: 20px;
 }
 
+.favorite-card {
+  background-color: var(--genre-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.favorite-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--hover);
+}
+
 .favorite-review-form {
-  margin-top: 10px;
+ margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.favorite-review-form textarea,
+.favorite-review-form select {
+  background-color: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px;
+  font-family: inherit;
+}
+
+.favorite-review-form textarea:focus,
+.favorite-review-form select:focus {
+  outline: none;
+  border-color: var(--logo);
 }
 
 .favorite-error {
@@ -268,5 +302,9 @@
 
 .favorite-saved-review {
   margin-top: 8px;
+  padding: 8px;
+  background-color: var(--bg);
+  border-left: 3px solid var(--logo);
+  border-radius: 4px;
   font-size: 0.9rem;
 }
